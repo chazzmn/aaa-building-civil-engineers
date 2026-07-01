@@ -2,13 +2,6 @@ import Link from "next/link";
 import PlaceholderImage from "./PlaceholderImage";
 import { site } from "@/lib/site";
 
-const miniBadges = [
-  "Kent Trading Standards Checked",
-  "25+ Years Experience",
-  "Family-Run",
-  "Safety-Focused",
-];
-
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-navy text-white">
@@ -56,19 +49,10 @@ export default function Hero() {
               </Link>
             </div>
 
-            <ul className="mt-9 flex flex-wrap gap-x-5 gap-y-3">
-              {miniBadges.map((b) => (
-                <li
-                  key={b}
-                  className="flex items-center gap-2 text-sm font-medium text-steel-300"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-safety" aria-hidden="true">
-                    <path d="M5 12.5l4 4 10-10" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  {b}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-8 flex items-center gap-3 text-sm text-steel-400">
+              <span className="h-px w-8 bg-white/20" aria-hidden="true" />
+              Kent Trading Standards Checked · Family-run · Est. {site.incorporated}
+            </p>
           </div>
 
           {/* Visual */}
@@ -80,8 +64,9 @@ export default function Hero() {
                 tone="steel"
                 className="shadow-lift"
               />
-              {/* Floating experience stat — reflows below on very small screens */}
-              <div className="absolute -bottom-5 -left-4 hidden rounded-xl bg-white p-4 text-navy shadow-lift sm:block">
+              {/* Floating experience stat — sits inside the image so it never
+                  overflows the hero or collides with the trust strip below */}
+              <div className="absolute bottom-4 left-4 hidden rounded-xl bg-white p-4 text-navy shadow-lift sm:block">
                 <p className="font-display text-4xl font-extrabold leading-none text-navy">
                   25<span className="text-safety">+</span>
                 </p>
@@ -89,7 +74,7 @@ export default function Hero() {
                   Years on Kent sites
                 </p>
               </div>
-              <div className="absolute -right-3 top-6 hidden rotate-3 rounded-lg bg-safety px-3 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-lift md:block">
+              <div className="absolute right-4 top-4 hidden rotate-3 rounded-lg bg-safety px-3 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-lift md:block">
                 Est. {site.incorporated}
               </div>
             </div>

@@ -36,9 +36,10 @@ export default function HomePage() {
       <Schema />
       <Hero />
 
-      {/* Trust strip */}
-      <section className="container-x -mt-8 sm:-mt-10">
-        <div className="rounded-2xl bg-white p-2 shadow-lift ring-1 ring-steel-200">
+      {/* Trust strip — sits cleanly below the hero (relative z-10 keeps it above
+          the hero's positioned background layers, so nothing clips the badges) */}
+      <section className="container-x relative z-10 pt-10 sm:pt-14">
+        <div className="rounded-2xl bg-white p-2 shadow-card ring-1 ring-steel-200">
           <TrustStrip />
         </div>
       </section>
