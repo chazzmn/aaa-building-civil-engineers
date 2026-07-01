@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-steel-800 antialiased;
+    font-feature-settings: "kern";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tightest text-navy;
+    text-wrap: balance;
+  }
+
+  /* Consistent focus ring for keyboard users across the site */
+  :focus-visible {
+    @apply outline-none ring-2 ring-safety ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-safety;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold
+      leading-none transition-colors duration-200 min-h-[48px];
+  }
+  .btn-primary {
+    @apply btn bg-safety text-white hover:bg-safety-deep;
+  }
+  .btn-secondary {
+    @apply btn border border-white/25 bg-white/5 text-white hover:bg-white/10;
+  }
+  .btn-dark {
+    @apply btn bg-navy text-white hover:bg-navy-700;
+  }
+  .btn-outline {
+    @apply btn border border-navy/20 bg-white text-navy hover:border-navy/40 hover:bg-steel-50;
+  }
+
+  .card {
+    @apply rounded-xl border border-steel-200 bg-white shadow-card;
+  }
+
+  .link-underline {
+    @apply relative font-semibold text-safety after:absolute after:-bottom-0.5 after:left-0
+      after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-safety
+      after:transition-transform hover:after:scale-x-100;
+  }
+}
+
+@layer utilities {
+  /* Diagonal safety-tape hazard band used as a subtle industrial accent */
+  .hazard-band {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      #e2651c,
+      #e2651c 14px,
+      #0e2439 14px,
+      #0e2439 28px
+    );
+  }
+
+  /* Scroll reveal — progressive enhancement (see components/Reveal.tsx) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
